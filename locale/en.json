@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "J.A.R.V.I.S. startup",
+    "description": "Plays a J.A.R.V.I.S.-style reactor, nebula and armor HUD sequence over DeepSeek Harness, automatically tours eight briefings, then returns focus to the composer. Auto-play and replay controls live on this plugin's page."
+  }
+}

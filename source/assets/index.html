@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>J.A.R.V.I.S. — DeepSeek Harness</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body>
+ <main id="stage" aria-label="贾维斯启动系统">
+  <div id="reactor" aria-hidden="true"><img data-pass="metal" src="renders/reactor-metal.png"><img data-pass="core" src="renders/reactor-core.png"><img data-pass="triangle" src="renders/reactor-triangle.png"><img data-pass="segments" src="renders/reactor-segments.png"><img data-pass="rings" src="renders/reactor-rings.png"></div>
+  <canvas id="nebula3d" aria-hidden="true"></canvas><canvas id="universe" aria-label="可拖动旋转、滚轮缩放的贾维斯粒子星云"></canvas>
+  <img id="helmet" src="renders/helmet-hud.png" alt="战甲内部第一人称仪表">
+  <canvas id="hud" aria-hidden="true"></canvas>
+  <div id="white" aria-hidden="true"></div>
+  <header><div class="brand"><span class="brand-mark">△</span><span>STARK<span class="sub-brand">PERSONAL SYSTEMS</span></span></div><div class="top-status"><i></i><span id="mode">CORE INITIALIZATION</span><span class="divider">/</span><span id="top-time">00:00:00</span></div><div class="system-id">J.A.R.V.I.S.<span class="sub-brand">NEURAL INTERFACE / 07</span></div></header>
+  <div id="center-title"><div class="eyebrow">JUST A RATHER VERY INTELLIGENT SYSTEM</div><h1>J.A.R.V.I.S.</h1><div class="orb-caption">AT YOUR SERVICE</div></div>
+  <div id="reactor-label"><span>ARC REACTOR</span><div>STARK INDUSTRIES</div><small>MARK VII · PERSONAL POWER SYSTEM</small></div>
+  <nav id="modules" aria-label="全息模块自动巡播"></nav>
+  <div id="subtitles" role="status" aria-live="polite"><div id="zh"></div><div id="en"></div></div>
+  <button id="enter" class="enter"><img src="harness-logo.png" alt="DeepSeek Harness"><span>ENTER WORKSPACE</span><span class="enter-arrow">↗</span><small>进入 DEEPSEEK HARNESS 工作台</small></button>
+  <div id="link-state">LOCAL WORKSPACE / STANDBY</div>
+  <div id="wait" role="status"><div id="wait-text">正在等待 DeepSeek Harness 工作台…</div><div class="wait-actions"><button id="retry">重试连接</button><button id="choose">选择 DeepSeek Harness</button><button id="quit">退出</button></div></div>
+  <footer><div><span class="dot"></span><span id="footer-state">ARC / INITIALIZING</span></div><div class="controls"><button id="audio" aria-label="切换声音">AUDIO ON</button><span>·</span><button id="skip">ESC / SKIP</button><span>·</span><button id="close" aria-label="关闭启动器">CLOSE ×</button></div><div class="serial">SI / 001 — 017</div></footer>
+  <div id="capture-cursor" aria-hidden="true"></div>
+  <div id="fallback" hidden><h2>图形初始化未完成</h2><p>仍可直接进入 DeepSeek Harness 工作台。</p><button id="fallback-enter">打开 DeepSeek Harness</button><button id="fallback-close">退出</button></div>
+ </main>
+ <script src="settings.js"></script><script src="audio.js"></script><script src="nebula-runtime.js"></script><script src="graphics.js"></script><script src="app.js"></script>
+</body></html>

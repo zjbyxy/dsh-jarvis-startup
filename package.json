@@ -1,0 +1,23 @@
+{
+  "name": "dsh-jarvis-startup",
+  "version": "1.2.0",
+  "description": "J.A.R.V.I.S.-style reactor, nebula, eight-briefing tour and armor HUD startup animation for DeepSeek Harness.",
+  "keywords": ["deepseek-harness", "dsh", "dsh-plugin", "jarvis", "startup-animation"],
+  "author": { "name": "zjbyxy", "url": "https://github.com/zjbyxy" },
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/zjbyxy/dsh-jarvis-startup.git" },
+  "homepage": "https://github.com/zjbyxy/dsh-jarvis-startup#readme",
+  "bugs": { "url": "https://github.com/zjbyxy/dsh-jarvis-startup/issues" },
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./icon": "./assets/icon.png",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": ["lib", "source", "cordis.patch.yml", "README.md", "LICENSE", "THREE-LICENSE.txt", "locale", "assets", "screenshots.json"],
+  "engines": {"node": "^24.22.3 || >=26.13.1", "dsh": "^0.3.0-rc.3"},
+  "dsh": {"bundle": {"patch": "./cordis.patch.yml"}, "client": {"platform": "web", "inject": [], "immediately": true}}
+}

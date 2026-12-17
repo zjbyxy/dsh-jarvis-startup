@@ -1,0 +1,79 @@
+[
+  {
+    "id": "sir",
+    "en": "Sir.",
+    "zh": "先生。",
+    "duration": 0.49833,
+    "voice": "en-GB-RyanNeural"
+  },
+  {
+    "id": "here",
+    "en": "I'm here.",
+    "zh": "我在。",
+    "duration": 0.717875,
+    "voice": "en-GB-RyanNeural"
+  },
+  {
+    "id": "stark",
+    "en": "Stark Industries. Personal systems initialized. Standing by for your instructions.",
+    "zh": "史塔克工业。个人系统初始化完成，等待您的指令。",
+    "duration": 6.156583333333334,
+    "voice": "en-GB-RyanNeural"
+  },
+  {
+    "id": "reactor",
+    "en": "Arc reactor online. Core output is stable. All containment rings are synchronized.",
+    "zh": "方舟反应堆已上线。核心输出稳定，所有约束环已同步。",
+    "duration": 6.258041666666666,
+    "voice": "en-GB-RyanNeural"
+  },
+  {
+    "id": "thermal",
+    "en": "Thermal telemetry is nominal. Cooling channels are clear. No anomalies detected.",
+    "zh": "温度遥测正常。冷却通道畅通，未发现异常。",
+    "duration": 6.008729166666667,
+    "voice": "en-GB-RyanNeural"
+  },
+  {
+    "id": "log",
+    "en": "Startup sequence complete. Diagnostic records are available. All primary systems are ready.",
+    "zh": "启动序列完成。诊断记录已就绪，所有主系统准备完毕。",
+    "duration": 6.730020833333334,
+    "voice": "en-GB-RyanNeural"
+  },
+  {
+    "id": "radar",
+    "en": "Proximity radar active. The immediate perimeter is clear. Tracking remains on standby.",
+    "zh": "近距雷达已启动。周边区域安全，追踪系统待命。",
+    "duration": 6.4796875,
+    "voice": "en-GB-RyanNeural"
+  },
+  {
+    "id": "heading",
+    "en": "Heading reference acquired. Inertial guidance is aligned. Your orientation is locked.",
+    "zh": "航向基准已获取。惯性导航已对准，方位锁定。",
+    "duration": 6.236604166666667,
+    "voice": "en-GB-RyanNeural"
+  },
+  {
+    "id": "comms",
+    "en": "Communications channel is open. Voice interface ready. I am listening.",
+    "zh": "通信通道已打开。语音接口就绪，我在听。",
+    "duration": 5.332583333333333,
+    "voice": "en-GB-RyanNeural"
+  },
+  {
+    "id": "workspace",
+    "en": "Workspace link prepared. Your conversations and controls remain in the DeepSeek Harness client. Enter when you are ready.",
+    "zh": "工作台连接已准备。对话和操作均在 DeepSeek Harness 客户端中进行，准备好即可进入。",
+    "duration": 7.709395833333334,
+    "voice": "en-GB-RyanNeural"
+  },
+  {
+    "id": "enter",
+    "en": "Opening your workspace. Transferring control to DeepSeek Harness.",
+    "zh": "正在打开工作台，将控制权交给 DeepSeek Harness。",
+    "duration": 4.489,
+    "voice": "en-GB-RyanNeural"
+  }
+]

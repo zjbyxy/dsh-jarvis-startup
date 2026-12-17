@@ -1,0 +1,19 @@
+"""Build self-contained Harness client bundle from offline assets. Python stdlib only."""
+from pathlib import Path
+import base64,json,re
+root=Path(__file__).resolve().parents[1];assets=root/'source/assets'
+def data(p):return 'data:'+{'.png':'image/png','.wav':'audio/wav'}[p.suffix]+';base64,'+base64.b64encode(p.read_bytes()).decode()
+def safe(s):return s.replace('</script','<\\/script')
+html=(assets/'index.html').read_text(encoding='utf-8');html=html.replace('<link rel="stylesheet" href="style.css">','<style>'+(assets/'style.css').read_text(encoding='utf-8')+'</style>');html=re.sub(r'<script src="[^"]+"></script>','',html)
+for p in [*(assets/'renders').glob('*.png'),assets/'harness-logo.png']:html=html.replace('src="'+p.relative_to(assets).as_posix()+'"','src="'+data(p)+'"')
+files={'voices.json':{'type':'application/json','text':(assets/'voices.json').read_text(encoding='utf-8')}}
+for p in (assets/'audio').glob('*.wav'):files['audio/'+p.name]={'type':'audio/wav','base64':base64.b64encode(p.read_bytes()).decode()}
+offline='const offline='+json.dumps(files,ensure_ascii=False)+";window.fetch=async url=>{const f=offline[String(url)];if(!f)throw Error('Missing offline asset');return new Response(f.text||Uint8Array.from(atob(f.base64),x=>x.charCodeAt(0)),{headers:{'Content-Type':f.type}})};"
+bridge="""const listeners=[];window.chrome={webview:{postMessage:message=>parent.postMessage({type:'jarvis-frame',message},'*'),addEventListener:(type,fn)=>listeners.push(fn)}};window.addEventListener('message',e=>{if(e.source===parent&&e.data?.type==='jarvis-host')listeners.forEach(fn=>fn({data:e.data.message}));});window.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();listeners.forEach(fn=>fn({data:'stop-audio'}));parent.postMessage({type:'jarvis-frame',message:'skip'},'*');}},true);"""
+scripts=''.join('<script>'+safe((assets/name).read_text(encoding='utf-8').replace("this.image.src='harness-logo.png'","this.image.src="+json.dumps(data(assets/'harness-logo.png'))))+'</script>' for name in ['settings.js','audio.js','nebula-runtime.js','graphics.js'])
+gate='<div id="sound-gate" style="position:fixed;inset:0;background:#010508;z-index:100;display:none;place-content:center;text-align:center"><h1 style="font-weight:200;letter-spacing:8px">J.A.R.V.I.S.</h1><p>点击唤醒，开启完整英文语音</p><button id="sound-start" style="padding:16px 40px;background:#092532;color:#bff4ff;border:1px solid #4b8495">唤醒贾维斯</button><button id="silent-start" style="margin-top:18px;padding:12px;background:none;color:#7295a2;border:0">静音进入动画</button></div>'
+boot="""let launched=false;const unlock=new AudioContext();const launch=async silent=>{if(launched)return;launched=true;document.getElementById('sound-gate').remove();if(silent)JARVIS_SETTINGS.volume=0;await unlock.close();const s=document.createElement('script');s.textContent=APP_SOURCE;document.body.appendChild(s);};unlock.resume().then(()=>{if(unlock.state==='running')return launch(false)}).catch(()=>{});setTimeout(()=>{if(!launched)document.getElementById('sound-gate').style.display='grid'},350);document.getElementById('sound-start').onclick=()=>{unlock.resume().then(()=>launch(false)).catch(()=>{})};document.getElementById('silent-start').onclick=()=>launch(true);""".replace('APP_SOURCE',json.dumps((assets/'app.js').read_text(encoding='utf-8'),ensure_ascii=False))
+html=html.replace('</body>',gate+'<script>'+safe(bridge+offline)+'</script>'+scripts+'<script>'+safe(boot)+'</script></body>')
+client="window.__ModuleLoader__.load({id:'dsh-jarvis-startup',factory:require=>{const React=require('react');const BOOT_HTML="+json.dumps(html,ensure_ascii=False)+';\n'+(root/'source/client-runtime.js').read_text(encoding='utf-8')+"\nreturn {inject:['slots'],apply};}});\n"
+(root/'lib/client.js').write_text(client,encoding='utf-8')
+print('Harness client built:',len(client.encode()),'bytes')
