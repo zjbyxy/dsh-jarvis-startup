@@ -10,6 +10,19 @@ From DeepSeek Harness, open **Plugins → Plugin market**, search for **J.A.R.V.
 
 Requires DeepSeek Harness `^0.3.0-rc.3` (tested on `0.3.0-rc.3`).
 
+### Direct install from GitHub (available before the catalog entry is live)
+
+- Prebuilt package: [dsh-jarvis-startup-1.2.0.tgz](https://github.com/zjbyxy/dsh-jarvis-startup/releases/download/v1.2.0/dsh-jarvis-startup-1.2.0.tgz)
+- Portable Windows bundle: [JARVIS-Startup-1.2.0-Portable-Windows.zip](https://github.com/zjbyxy/dsh-jarvis-startup/releases/download/v1.2.0/JARVIS-Startup-1.2.0-Portable-Windows.zip) — includes the tgz, an install script that invokes the installed Harness CLI, and Chinese setup notes.
+- Easiest in-app route: open **Plugins → Add plugin**, then enter an absolute path to the downloaded tgz or the Release URL above.
+- CLI route (PowerShell, after fully quitting Harness):
+
+```powershell
+& "<DeepSeek Harness install dir>\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "C:\path\to\dsh-jarvis-startup-1.2.0.tgz"
+```
+
+This route was verified in a fresh empty DSH profile by installing from the public Release URL. Moving to a new computer only needs DeepSeek Harness and this package; no chats, profile files or credentials need to be copied.
+
 ## Open and replay
 
 - The sequence plays automatically when a Harness conversation page loads.
